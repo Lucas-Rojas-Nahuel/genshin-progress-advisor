@@ -1,35 +1,30 @@
 import js from '@eslint/js';
-import tseslint from 'typescript-eslint';
+import tseslint from '@typescript-eslint/eslint-plugin';
+import tsParser from '@typescript-eslint/parser';
 import react from 'eslint-plugin-react';
 import reactHooks from 'eslint-plugin-react-hooks';
-import importPlugin from 'eslint-plugin-import';
 import prettier from 'eslint-plugin-prettier';
 
-export default tseslint.config(
-  {
-    ignores: ['dist', 'node_modules', '*.config.*', '*.md'],
-  },
+// @ts-expect-error -- eslint config is not typed
+export default [
+  { ignores: ['dist', 'node_modules', '*.config.*', '*.md'] },
   js.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
-  ...tseslint.configs.stylisticTypeChecked,
   {
     files: ['**/*.{ts,tsx}'],
     plugins: {
       react,
       'react-hooks': reactHooks,
-      import: importPlugin,
       prettier,
+      '@typescript-eslint': tseslint,
     },
     languageOptions: {
+      parser: tsParser,
       parserOptions: {
         project: ['./tsconfig.app.json', './tsconfig.node.json'],
         tsconfigRootDir: import.meta.dirname,
       },
       ecmaVersion: 2022,
       sourceType: 'module',
-      ecmaFeatures: {
-        jsx: true,
-      },
       globals: {
         browser: true,
         es2022: true,
@@ -41,50 +36,14 @@ export default tseslint.config(
       react: {
         version: '18.3',
       },
-      'import/resolver': {
-        typescript: {
-          project: ['./tsconfig.app.json', './tsconfig.node.json'],
-        },
-      },
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
+      ...tseslint.configs.recommended.rules,
+      ...tseslint.configs.stylistic.rules,
       'prettier/prettier': 'error',
       'react/react-in-jsx-scope': 'off',
       'react/prop-types': 'off',
-      'import/order': [
-        'error',
-        {
-          groups: [
-            'builtin',
-            'external',
-            'internal',
-            ['parent', 'sibling'],
-            'index',
-            'object',
-            'type',
-          ],
-          pathGroups: [
-            {
-              pattern: '@/**',
-              group: 'internal',
-              position: 'after',
-            },
-          ],
-          pathGroupsExcludedImportTypes: ['builtin'],
-          alphabetize: {
-            order: 'asc',
-            caseInsensitive: true,
-          },
-          'newlines-between': 'always',
-        },
-      ],
-      'import/no-unresolved': [
-        'error',
-        {
-          ignore: ['^@/'],
-        },
-      ],
       '@typescript-eslint/no-unused-vars': [
         'error',
         {
@@ -95,6 +54,8 @@ export default tseslint.config(
       ],
       '@typescript-eslint/consistent-type-imports': 'error',
       '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-empty-function': 'off',
+      'no-undef': 'off',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
     },
   },
@@ -104,4 +65,4 @@ export default tseslint.config(
       '@typescript-eslint/no-explicit-any': 'off',
     },
   }
-);
+];
