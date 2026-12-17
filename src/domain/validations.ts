@@ -7,15 +7,14 @@ import type {
   OwnedWeapon,
   OwnedArtifact,
   Region,
-  Element,
   WeaponType,
-  Role,
-  Rarity,
   ArtifactSlot,
   SubstatKey,
   MainStatKey,
-  StatKey,
 } from './types';
+
+import { generateId, nowISO } from '@/engine/idGenerators';
+import { REGIONS } from './types';
 
 /* ---------- Validaciones de Profile ---------- */
 
@@ -28,9 +27,11 @@ export function validateProfile(data: unknown): data is Profile {
     typeof p.createdAt === 'string' &&
     typeof p.updatedAt === 'string' &&
     typeof p.adventureRank === 'number' &&
-    p.adventureRank >= 1 && p.adventureRank <= 60 &&
+    p.adventureRank >= 1 &&
+    p.adventureRank <= 60 &&
     typeof p.worldLevel === 'number' &&
-    p.worldLevel >= 0 && p.worldLevel <= 9 &&
+    p.worldLevel >= 0 &&
+    p.worldLevel <= 9 &&
     REGIONS.includes(p.unlockedRegion as Region) &&
     typeof p.hideSpoilers === 'boolean'
   );
@@ -47,11 +48,18 @@ export function validateOwnedCharacter(data: unknown): data is OwnedCharacter {
     typeof c.createdAt === 'string' &&
     typeof c.updatedAt === 'string' &&
     typeof c.catalogId === 'string' &&
-    typeof c.level === 'number' && c.level >= 1 && c.level <= 100 &&
-    typeof c.constellation === 'number' && c.constellation >= 0 && c.constellation <= 6 &&
-    typeof c.talentNormal === 'number' && c.talentNormal >= 1 &&
-    typeof c.talentSkill === 'number' && c.talentSkill >= 1 &&
-    typeof c.talentBurst === 'number' && c.talentBurst >= 1 &&
+    typeof c.level === 'number' &&
+    c.level >= 1 &&
+    c.level <= 100 &&
+    typeof c.constellation === 'number' &&
+    c.constellation >= 0 &&
+    c.constellation <= 6 &&
+    typeof c.talentNormal === 'number' &&
+    c.talentNormal >= 1 &&
+    typeof c.talentSkill === 'number' &&
+    c.talentSkill >= 1 &&
+    typeof c.talentBurst === 'number' &&
+    c.talentBurst >= 1 &&
     (c.stats === undefined || (typeof c.stats === 'object' && c.stats !== null))
   );
 }
@@ -67,8 +75,11 @@ export function validateOwnedWeapon(data: unknown): data is OwnedWeapon {
     typeof w.createdAt === 'string' &&
     typeof w.updatedAt === 'string' &&
     typeof w.catalogId === 'string' &&
-    typeof w.level === 'number' && w.level >= 1 && w.level <= 90 &&
-    typeof w.refinement === 'number' && [1, 2, 3, 4, 5].includes(w.refinement) &&
+    typeof w.level === 'number' &&
+    w.level >= 1 &&
+    w.level <= 90 &&
+    typeof w.refinement === 'number' &&
+    [1, 2, 3, 4, 5].includes(w.refinement) &&
     (w.equippedById === null || typeof w.equippedById === 'string')
   );
 }
@@ -85,10 +96,14 @@ export function validateOwnedArtifact(data: unknown): data is OwnedArtifact {
     typeof a.updatedAt === 'string' &&
     typeof a.setId === 'string' &&
     ARTIFACT_SLOTS.includes(a.slot as ArtifactSlot) &&
-    typeof a.rarity === 'number' && [4, 5].includes(a.rarity) &&
-    typeof a.level === 'number' && a.level >= 0 && a.level <= 20 &&
+    typeof a.rarity === 'number' &&
+    [4, 5].includes(a.rarity) &&
+    typeof a.level === 'number' &&
+    a.level >= 0 &&
+    a.level <= 20 &&
     MAIN_STAT_KEYS.includes(a.mainStat as MainStatKey) &&
-    Array.isArray(a.substats) && a.substats.length <= 4 &&
+    Array.isArray(a.substats) &&
+    a.substats.length <= 4 &&
     a.substats.every((s: unknown) => validateSubstat(s)) &&
     (a.equippedById === null || typeof a.equippedById === 'string')
   );
@@ -106,43 +121,52 @@ function validateSubstat(data: unknown): boolean {
 
 /* ---------- Constantes de validación ---------- */
 
-export const REGIONS = [
-  'mondstadt', 'liyue', 'inazuma', 'sumeru',
-  'fontaine', 'natlan', 'nodkrai', 'snezhnaya',
-] as const;
+// Constantes locales para validaciones
+export const ELEMENTS = ['pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo'] as const;
 
-export const ELEMENTS = [
-  'pyro', 'hydro', 'anemo', 'electro', 'dendro', 'cryo', 'geo',
-] as const;
+export const WEAPON_TYPES = ['sword', 'claymore', 'polearm', 'bow', 'catalyst'] as const;
 
-export const WEAPON_TYPES = [
-  'sword', 'claymore', 'polearm', 'bow', 'catalyst',
-] as const;
+export const ROLES = ['mainDps', 'subDps', 'support', 'healer'] as const;
 
-export const ROLES = [
-  'mainDps', 'subDps', 'support', 'healer',
-] as const;
-
-export const ARTIFACT_SLOTS = [
-  'flower', 'plume', 'sands', 'goblet', 'circlet',
-] as const;
+export const ARTIFACT_SLOTS = ['flower', 'plume', 'sands', 'goblet', 'circlet'] as const;
 
 export const STAT_KEYS = [
-  'atk', 'hp', 'def', 'critRate', 'critDmg',
-  'energyRecharge', 'elementalMastery',
+  'atk',
+  'hp',
+  'def',
+  'critRate',
+  'critDmg',
+  'energyRecharge',
+  'elementalMastery',
 ] as const;
 
 export const SUBSTAT_KEYS = [
-  'atk', 'hp', 'def', 'critRate', 'critDmg',
-  'energyRecharge', 'elementalMastery',
-  'atkPct', 'hpPct', 'defPct',
+  'atk',
+  'hp',
+  'def',
+  'critRate',
+  'critDmg',
+  'energyRecharge',
+  'elementalMastery',
+  'atkPct',
+  'hpPct',
+  'defPct',
 ] as const;
 
 export const MAIN_STAT_KEYS = [
-  'atk', 'hp', 'def', 'critRate', 'critDmg',
-  'energyRecharge', 'elementalMastery',
-  'atkPct', 'hpPct', 'defPct',
-  'elementalDmg', 'physicalDmg', 'healingBonus',
+  'atk',
+  'hp',
+  'def',
+  'critRate',
+  'critDmg',
+  'energyRecharge',
+  'elementalMastery',
+  'atkPct',
+  'hpPct',
+  'defPct',
+  'elementalDmg',
+  'physicalDmg',
+  'healingBonus',
 ] as const;
 
 /* ---------- Validaciones de catálogo (referencia cruzada) ---------- */
@@ -153,12 +177,12 @@ export interface ValidationResult {
 }
 
 export function validateCatalogReferences(
-  characters: Array<{ id: string; recommendedSetIds: string[]; recommendedWeaponIds: string[] }>,
-  weapons: Array<{ id: string }>,
-  artifactSets: Array<{ id: string }>
+  characters: { id: string; recommendedSetIds: string[]; recommendedWeaponIds: string[] }[],
+  weapons: { id: string }[],
+  artifactSets: { id: string }[]
 ): ValidationResult {
-  const weaponIds = new Set(weapons.map(w => w.id));
-  const setIds = new Set(artifactSets.map(s => s.id));
+  const weaponIds = new Set(weapons.map((w) => w.id));
+  const setIds = new Set(artifactSets.map((s) => s.id));
   const errors: string[] = [];
 
   for (const char of characters) {
@@ -179,10 +203,7 @@ export function validateCatalogReferences(
 
 /* ---------- Restricciones de negocio ---------- */
 
-export function canEquipWeapon(
-  characterWeaponType: WeaponType,
-  weaponType: WeaponType
-): boolean {
+export function canEquipWeapon(characterWeaponType: WeaponType, weaponType: WeaponType): boolean {
   return characterWeaponType === weaponType;
 }
 
@@ -203,12 +224,5 @@ export function canLowerWorldLevel(currentWl: number, suggestedWl: number): bool
   return currentWl > 0 && currentWl <= suggestedWl && currentWl - 1 >= 0;
 }
 
-/* ---------- Generadores de IDs ---------- */
-
-export function generateId(): string {
-  return `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`;
-}
-
-export function nowISO(): string {
-  return new Date().toISOString();
-}
+// Re-exportamos los generadores de IDs
+export { generateId, nowISO };
