@@ -1,34 +1,33 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,2000..1000&display=swap');
 
-/* Google Fonts - FIGMA_SPEC §1 */
-@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,200..1000&display=swap');
+@import 'tailwindcss';
 
 @theme {
   /* Colores FIGMA_SPEC §1 - Color */
-  --color-bg: #141A2E;
-  --color-surface: #1F2742;
-  --color-surface-raised: #2A3354;
-  --color-line: #3F496E;
-  --color-gold: #D9B46A;
-  --color-cream: #F3E9D2;
-  --color-muted: #AEB4CB;
-  --color-now: #F0806A;
-  --color-enough: #6FCBA0;
-  --color-wait: #8FA8D8;
-  --color-danger: #FF6B7A;
+  --color-bg: #141a2e;
+  --color-surface: #1f2742;
+  --color-surface-raised: #2a3354;
+  --color-line: #3f496e;
+  --color-gold: #d9b46a;
+  --color-cream: #f3e9d2;
+  --color-muted: #aeb4cb;
+  --color-now: #f0806a;
+  --color-enough: #6fcba0;
+  --color-wait: #8fa8d8;
+  --color-danger: #ff6b7a;
 
   /* Elementos */
-  --color-pyro: #EF7A45;
-  --color-hydro: #4CB8F0;
-  --color-anemo: #6FD6B8;
-  --color-electro: #B58BEA;
-  --color-dendro: #9CCC48;
-  --color-cryo: #A5E3EC;
-  --color-geo: #E5B93C;
+  --color-pyro: #ef7a45;
+  --color-hydro: #4cb8f0;
+  --color-anemo: #6fd6b8;
+  --color-electro: #b58bea;
+  --color-dendro: #9ccc48;
+  --color-cryo: #a5e3ec;
+  --color-geo: #e5b93c;
 
   /* Tipografías FIGMA_SPEC §1 */
-  --font-display: "Marcellus", serif;
-  --font-body: "Nunito Sans", sans-serif;
+  --font-display: 'Marcellus', serif;
+  --font-body: 'Nunito Sans', sans-serif;
 
   /* Espaciado múltiplos de 4 */
   --spacing-1: 4px;
@@ -49,13 +48,13 @@
   --shadow-modal: 0 12px 32px #00000066;
 
   /* Foco dorado 2px */
-  --ring-gold: #D9B46A;
+  --ring-gold: #d9b46a;
 
   /* Áreas táctiles 44px */
   --touch-target: 44px;
 }
 
-@layer base {
+@layer utilities {
   :root {
     color-scheme: dark;
   }
@@ -87,16 +86,21 @@
   }
 
   /* Títulos con Marcellus */
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     font-family: var(--font-display);
     font-weight: 400;
     color: var(--color-cream);
     line-height: 1.2;
   }
 
-  h1 { font-size: 32px; }  /* 32px FIGMA_SPEC */
-  h2 { font-size: 24px; }  /* 24px FIGMA_SPEC */
-  h3 { font-size: 20px; }  /* 20px FIGMA_SPEC */
+  h1 { font-size: 32px; }
+  h2 { font-size: 24px; }
+  h3 { font-size: 20px; }
 
   /* Texto secundario */
   .text-muted {
@@ -120,9 +124,6 @@
 
   :focus-visible {
     outline: none;
-    ring: 2px solid var(--color-gold);
-    ring-offset: 2px;
-    ring-offset-color: var(--color-bg);
   }
 
   /* Scrollbar estilizado */
@@ -143,25 +144,6 @@
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-muted);
   }
-}
-
-@layer components {
-  /* Tarjetas principales FIGMA_SPEC §1 */
-  .card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    /* Esquina superior derecha biselada 12px */
-    border-top-right-radius: 12px;
-  }
-
-  .card-raised {
-    background-color: var(--color-surface-raised);
-    border: 1px solid var(--color-line);
-    border-radius: var(--radius-card);
-    border-top-right-radius: 12px;
-    box-shadow: var(--shadow-modal);
-  }
 
   /* Botones FIGMA_SPEC §4 */
   .btn-primary {
@@ -174,7 +156,9 @@
     border-radius: var(--radius-field);
     border: none;
     cursor: pointer;
-    transition: background-color 0.15s ease, transform 0.1s ease;
+    transition:
+      background-color 0.15s ease,
+      transform 0.1s ease;
     min-height: var(--touch-target);
     display: inline-flex;
     align-items: center;
@@ -205,7 +189,9 @@
     border-radius: var(--radius-field);
     border: 1px solid var(--color-line);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
     min-height: var(--touch-target);
     display: inline-flex;
     align-items: center;
@@ -251,7 +237,9 @@
     font-size: 16px;
     min-height: var(--touch-target);
     width: 100%;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
   }
 
   .input-field::placeholder {
@@ -271,12 +259,22 @@
 
   /* Select */
   .select-field {
-    @apply input-field;
+    background-color: var(--color-bg);
+    color: var(--color-cream);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-field);
+    padding: 10px 12px 10px 40px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    min-height: var(--touch-target);
+    width: 100%;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23AEB4CB' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 12px center;
-    padding-right: 40px;
   }
 
   /* Interruptor (toggle) */
@@ -306,14 +304,14 @@
     border-radius: 50%;
     background-color: var(--color-cream);
     transition: transform 0.15s ease;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
 
-  .toggle[data-state="checked"] {
+  .toggle[data-state='checked'] {
     background-color: var(--color-gold);
   }
 
-  .toggle[data-state="checked"]::after {
+  .toggle[data-state='checked']::after {
     transform: translateX(20px);
   }
 
@@ -334,7 +332,9 @@
     border: none;
     border-bottom: 2px solid transparent;
     cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
     min-height: var(--touch-target);
   }
 
@@ -342,7 +342,7 @@
     color: var(--color-cream);
   }
 
-  .tab[data-state="active"] {
+  .tab[data-state='active'] {
     color: var(--color-gold);
     border-bottom-color: var(--color-gold);
   }
@@ -370,7 +370,7 @@
     color: var(--color-cream);
   }
 
-  .filter-chip[data-state="active"] {
+  .filter-chip[data-state='active'] {
     background-color: var(--color-gold);
     border-color: var(--color-gold);
     color: var(--color-bg);
@@ -486,9 +486,64 @@
     background-color: var(--color-wait);
   }
 
+  /* Overlay para modal en móvil */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 99;
+    display: none;
+  }
+
+  .modal-overlay.open {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .modal-overlay {
+      display: none !important;
+    }
+  }
+
+  /* Utilidad para texto con números tabulares */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Gradiente de texto dorado para headers especiales */
+  .text-gold-gradient {
+    background: linear-gradient(90deg, var(--color-gold), #f0d4a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer components {
+  /* Tarjetas principales FIGMA_SPEC §1 */
+  /* @apply no funciona en Tailwind CSS 4 para referenciar clases CSS definidas fuera de Tailwind
+     Por eso definimos las tarjetas directamente con sus estilos completos */
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
+  }
+
+  .card-raised {
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
+    box-shadow: var(--shadow-modal);
+  }
+
   /* Tarjetas de personaje, arma, artefacto */
   .item-card {
-    @apply card;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
     padding: var(--spacing-4);
     display: flex;
     flex-direction: column;
@@ -568,7 +623,10 @@
 
   /* Casilla de equipo */
   .team-slot {
-    @apply card;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
     min-height: 100px;
     display: flex;
     flex-direction: column;
@@ -576,9 +634,11 @@
   }
 
   .team-slot-empty {
-    @apply team-slot;
-    border-style: dashed;
-    border-color: var(--color-line);
+    background-color: var(--color-surface);
+    border: 1px dashed var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
+    min-height: 100px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -588,7 +648,10 @@
 
   /* Tarjeta de consejo */
   .tip-card {
-    @apply card;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
     padding: var(--spacing-4);
   }
 
@@ -613,7 +676,11 @@
 
   /* Panel lateral / modal */
   .sidebar-panel {
-    @apply card-raised;
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
+    box-shadow: var(--shadow-modal);
     position: fixed;
     top: 0;
     right: 0;
@@ -634,39 +701,5 @@
       border-radius: 0;
       border-left: 1px solid var(--color-line);
     }
-  }
-
-  /* Overlay para modal en móvil */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background-color: rgba(0, 0, 0, 0.6);
-    z-index: 99;
-    display: none;
-  }
-
-  .modal-overlay.open {
-    display: block;
-  }
-
-  @media (min-width: 1024px) {
-    .modal-overlay {
-      display: none !important;
-    }
-  }
-}
-
-@layer utilities {
-  /* Utilidad para texto con números tabulares */
-  .tabular-nums {
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* Gradiente de texto dorado para headers especiales */
-  .text-gold-gradient {
-    background: linear-gradient(90deg, var(--color-gold), #f0d4a0);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
   }
 }
