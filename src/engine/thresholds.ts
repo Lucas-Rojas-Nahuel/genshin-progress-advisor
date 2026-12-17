@@ -1,7 +1,7 @@
 // engine/thresholds.ts - Umbrales y constantes puras para el motor de recomendaciones
 // CLAUDE.md: "engine/ son código puro en TypeScript: no importan React ni repositorios"
 
-import type { Element, Role, Region, SubstatKey } from '../domain/types';
+import type { Element, Role, SubstatKey } from '../domain/types';
 
 /* ---------- AR, WL y objetivos (PLAN_MVP §4) ---------- */
 
@@ -289,7 +289,7 @@ export function getSubstatAverage(key: SubstatKey): number {
 }
 
 export function calculateEquivalentUpgrades(
-  substats: Array<{ key: SubstatKey; value: number }>,
+  substats: { key: SubstatKey; value: number }[],
   usefulStats: SubstatKey[]
 ): number {
   let total = 0;
@@ -300,64 +300,12 @@ export function calculateEquivalentUpgrades(
 
     let upgrades = sub.value / avg;
     // Stats planas cuentan la mitad
-    if (['atk', 'hp', 'def'].includes(sub.key)) {
+    if ((['atk', 'hp', 'def'] as SubstatKey[]).includes(sub.key)) {
       upgrades *= 0.5;
     }
     total += upgrades;
   }
   return total;
-}
-
-export interface ArtifactVerdictThreshold {
-  minLevel: number;
-  maxLevel: number;
-  continueIf: number;
-  verdictIfContinue: 'now' | 'enough';
-  verdictIfNot: 'wait' | 'enough';
-}
-
-export const ARTIFACT_VERDICT_THRESHOLDS: ArtifactVerdictThreshold[] = [
-  { minLevel: 0, maxLevel: 3, continueIf: 2, verdictIfContinue: 'now', verdictIfNot: 'wait' },
-  { minLevel: 4, maxLevel: 11, continueIf: 2.5, verdictIfContinue: 'now', verdictIfNot: 'wait' },
-  {
-    minLevel: 12,
-    maxLevel: 19,
-    continueIf: 3.5,
-    verdictIfContinue: 'enough',
-    verdictIfNot: 'wait',
-  },
-  { minLevel: 20, maxLevel: 20, continueIf: 5, verdictIfContinue: 'enough', verdictIfNot: 'wait' },
-];
-
-export function evaluateArtifact(
-  level: number,
-  usefulUpgrades: number
-): { verdict: 'now' | 'enough' | 'wait'; reason: string } {
-  const threshold = ARTIFACT_VERDICT_THRESHOLDS.find(
-    (t) => level >= t.minLevel && level <= t.maxLevel
-  );
-
-  if (!threshold) {
-    return { verdict: 'wait', reason: 'Nivel de artefacto fuera de rango' };
-  }
-
-  if (usefulUpgrades >= threshold.continueIf) {
-    return {
-      verdict: threshold.verdictIfContinue,
-      reason:
-        threshold.verdictIfContinue === 'now'
-          ? `Tiene ${usefulUpgrades.toFixed(1)} subidas útiles (≥${threshold.continueIf}); merece la pena subirla`
-          : `Con ${usefulUpgrades.toFixed(1)} subidas útiles (≥${threshold.continueIf}) es suficiente por ahora`,
-    };
-  }
-
-  return {
-    verdict: threshold.verdictIfNot,
-    reason:
-      threshold.verdictIfNot === 'wait'
-        ? `Solo ${usefulUpgrades.toFixed(1)} subidas útiles (<${threshold.continueIf}); espera otra pieza`
-        : `Con ${usefulUpgrades.toFixed(1)} subidas útiles es suficiente por ahora`,
-  };
 }
 
 /* ---------- Colores de elementos (FIGMA_SPEC) ---------- */
