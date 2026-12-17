@@ -1,0 +1,672 @@
+@import "tailwindcss";
+
+/* Google Fonts - FIGMA_SPEC §1 */
+@import url('https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:opsz,wght@6..12,200..1000&display=swap');
+
+@theme {
+  /* Colores FIGMA_SPEC §1 - Color */
+  --color-bg: #141A2E;
+  --color-surface: #1F2742;
+  --color-surface-raised: #2A3354;
+  --color-line: #3F496E;
+  --color-gold: #D9B46A;
+  --color-cream: #F3E9D2;
+  --color-muted: #AEB4CB;
+  --color-now: #F0806A;
+  --color-enough: #6FCBA0;
+  --color-wait: #8FA8D8;
+  --color-danger: #FF6B7A;
+
+  /* Elementos */
+  --color-pyro: #EF7A45;
+  --color-hydro: #4CB8F0;
+  --color-anemo: #6FD6B8;
+  --color-electro: #B58BEA;
+  --color-dendro: #9CCC48;
+  --color-cryo: #A5E3EC;
+  --color-geo: #E5B93C;
+
+  /* Tipografías FIGMA_SPEC §1 */
+  --font-display: "Marcellus", serif;
+  --font-body: "Nunito Sans", sans-serif;
+
+  /* Espaciado múltiplos de 4 */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+
+  /* Border radius FIGMA_SPEC §1 */
+  --radius-field: 4px;
+  --radius-card: 10px;
+
+  /* Sombras */
+  --shadow-modal: 0 12px 32px #00000066;
+
+  /* Foco dorado 2px */
+  --ring-gold: #D9B46A;
+
+  /* Áreas táctiles 44px */
+  --touch-target: 44px;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: var(--color-line);
+  }
+
+  html {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+  }
+
+  /* Títulos con Marcellus */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    color: var(--color-cream);
+    line-height: 1.2;
+  }
+
+  h1 { font-size: 32px; }  /* 32px FIGMA_SPEC */
+  h2 { font-size: 24px; }  /* 24px FIGMA_SPEC */
+  h3 { font-size: 20px; }  /* 20px FIGMA_SPEC */
+
+  /* Texto secundario */
+  .text-muted {
+    color: var(--color-muted);
+  }
+
+  /* Texto principal */
+  .text-cream {
+    color: var(--color-cream);
+  }
+
+  /* Enlaces y foco */
+  a {
+    color: var(--color-gold);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  :focus-visible {
+    outline: none;
+    ring: 2px solid var(--color-gold);
+    ring-offset: 2px;
+    ring-offset-color: var(--color-bg);
+  }
+
+  /* Scrollbar estilizado */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
+  }
+}
+
+@layer components {
+  /* Tarjetas principales FIGMA_SPEC §1 */
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    /* Esquina superior derecha biselada 12px */
+    border-top-right-radius: 12px;
+  }
+
+  .card-raised {
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
+    box-shadow: var(--shadow-modal);
+  }
+
+  /* Botones FIGMA_SPEC §4 */
+  .btn-primary {
+    background-color: var(--color-gold);
+    color: var(--color-bg);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: var(--radius-field);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background-color: #c4a058;
+  }
+
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: var(--radius-field);
+    border: 1px solid var(--color-line);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--color-surface-raised);
+    border-color: var(--color-gold);
+  }
+
+  .btn-danger {
+    background-color: var(--color-danger);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: var(--radius-field);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    min-height: var(--touch-target);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn-danger:hover {
+    background-color: #e85d6c;
+  }
+
+  /* Campos de formulario FIGMA_SPEC §4 */
+  .input-field {
+    background-color: var(--color-bg);
+    color: var(--color-cream);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-field);
+    padding: 10px 12px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    min-height: var(--touch-target);
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .input-field::placeholder {
+    color: var(--color-muted);
+  }
+
+  .input-field:focus {
+    outline: none;
+    border-color: var(--color-gold);
+    box-shadow: 0 0 0 2px var(--color-gold);
+  }
+
+  .input-field:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Select */
+  .select-field {
+    @apply input-field;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23AEB4CB' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 40px;
+  }
+
+  /* Interruptor (toggle) */
+  .toggle {
+    width: 44px;
+    height: 24px;
+    border-radius: 12px;
+    background-color: var(--color-line);
+    border: none;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+
+  .toggle:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-gold);
+  }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--color-cream);
+    transition: transform 0.15s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+
+  .toggle[data-state="checked"] {
+    background-color: var(--color-gold);
+  }
+
+  .toggle[data-state="checked"]::after {
+    transform: translateX(20px);
+  }
+
+  /* Pestañas */
+  .tabs {
+    display: flex;
+    border-bottom: 1px solid var(--color-line);
+    gap: 4px;
+  }
+
+  .tab {
+    padding: 12px 16px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-muted);
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease;
+    min-height: var(--touch-target);
+  }
+
+  .tab:hover {
+    color: var(--color-cream);
+  }
+
+  .tab[data-state="active"] {
+    color: var(--color-gold);
+    border-bottom-color: var(--color-gold);
+  }
+
+  /* Chip de filtro */
+  .filter-chip {
+    padding: 6px 12px;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 9999px;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-surface);
+    color: var(--color-muted);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .filter-chip:hover {
+    border-color: var(--color-gold);
+    color: var(--color-cream);
+  }
+
+  .filter-chip[data-state="active"] {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-bg);
+  }
+
+  /* Etiquetas de estado vacío */
+  .empty-state {
+    text-align: center;
+    padding: var(--spacing-12) var(--spacing-6);
+    color: var(--color-muted);
+  }
+
+  .empty-state-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--spacing-4);
+    color: var(--color-line);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: var(--spacing-6);
+    right: var(--spacing-6);
+    background-color: var(--color-surface-raised);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    border-top-right-radius: 12px;
+    padding: var(--spacing-4) var(--spacing-6);
+    box-shadow: var(--shadow-modal);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    min-width: 280px;
+    max-width: 400px;
+    animation: slideIn 0.2s ease;
+  }
+
+  .toast-success {
+    border-left: 4px solid var(--color-enough);
+  }
+
+  .toast-error {
+    border-left: 4px solid var(--color-danger);
+  }
+
+  .toast-info {
+    border-left: 4px solid var(--color-gold);
+  }
+
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Rombos elementales para personajes */
+  .element-diamond {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-bg);
+  }
+
+  .element-diamond-sm {
+    width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+
+  .element-diamond-lg {
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+  }
+
+  /* Sello de veredicto FIGMA_SPEC §1 */
+  .verdict-seal {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--color-bg);
+    flex-shrink: 0;
+  }
+
+  .verdict-seal-now {
+    background-color: var(--color-now);
+  }
+
+  .verdict-seal-enough {
+    background-color: var(--color-enough);
+  }
+
+  .verdict-seal-wait {
+    background-color: var(--color-wait);
+  }
+
+  /* Tarjetas de personaje, arma, artefacto */
+  .item-card {
+    @apply card;
+    padding: var(--spacing-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-2);
+  }
+
+  .item-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-3);
+  }
+
+  .item-card-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-card-name {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--color-cream);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .item-card-meta {
+    font-size: 12px;
+    color: var(--color-muted);
+  }
+
+  /* Fila de substat */
+  .substat-row {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-3);
+    padding: var(--spacing-2) 0;
+  }
+
+  .substat-name {
+    width: 100px;
+    font-size: 13px;
+    color: var(--color-muted);
+  }
+
+  .substat-value {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: var(--color-cream);
+    min-width: 60px;
+  }
+
+  .substat-bar {
+    flex: 1;
+    height: 6px;
+    background-color: var(--color-bg);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .substat-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+  }
+
+  .substat-verdict {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  /* Casilla de equipo */
+  .team-slot {
+    @apply card;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-3);
+  }
+
+  .team-slot-empty {
+    @apply team-slot;
+    border-style: dashed;
+    border-color: var(--color-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-muted);
+    font-size: 12px;
+  }
+
+  /* Tarjeta de consejo */
+  .tip-card {
+    @apply card;
+    padding: var(--spacing-4);
+  }
+
+  .tip-card-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--color-cream);
+    margin-bottom: var(--spacing-2);
+  }
+
+  .tip-card-body {
+    font-size: 14px;
+    color: var(--color-muted);
+    line-height: 1.6;
+  }
+
+  .tip-card-ar {
+    font-size: 12px;
+    color: var(--color-gold);
+    margin-top: var(--spacing-2);
+  }
+
+  /* Panel lateral / modal */
+  .sidebar-panel {
+    @apply card-raised;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: 480px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .sidebar-panel {
+      position: static;
+      max-width: none;
+      width: 100%;
+      border-radius: 0;
+      border-left: 1px solid var(--color-line);
+    }
+  }
+
+  /* Overlay para modal en móvil */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 99;
+    display: none;
+  }
+
+  .modal-overlay.open {
+    display: block;
+  }
+
+  @media (min-width: 1024px) {
+    .modal-overlay {
+      display: none !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Utilidad para texto con números tabulares */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Gradiente de texto dorado para headers especiales */
+  .text-gold-gradient {
+    background: linear-gradient(90deg, var(--color-gold), #f0d4a0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
