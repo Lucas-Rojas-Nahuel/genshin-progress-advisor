@@ -18,18 +18,100 @@ export interface ArThreshold {
 }
 
 export const AR_THRESHOLDS: ArThreshold[] = [
-  { minAr: 1, maxAr: 24, worldLevel: 0, maxCharLevel: 20, targetDpsLevel: 40, targetSupportLevel: 20, talentDps: 1, talentSupport: 2, focus: 'Historia y un DPS' },
-  { minAr: 25, maxAr: 29, worldLevel: 2, maxCharLevel: 50, targetDpsLevel: 50, targetSupportLevel: 40, talentDps: 2, talentSupport: 2, focus: 'Personaje y arma' },
-  { minAr: 30, maxAr: 34, worldLevel: 3, maxCharLevel: 60, targetDpsLevel: 60, targetSupportLevel: 50, talentDps: 4, talentSupport: 4, focus: 'Primer equipo' },
-  { minAr: 35, maxAr: 39, worldLevel: 4, maxCharLevel: 70, targetDpsLevel: 70, targetSupportLevel: 60, talentDps: 5, talentSupport: 5, focus: 'Armas' },
-  { minAr: 40, maxAr: 44, worldLevel: 5, maxCharLevel: 80, targetDpsLevel: 80, targetSupportLevel: 65, talentDps: 6, talentSupport: 6, focus: 'Talentos' },
-  { minAr: 45, maxAr: 49, worldLevel: 6, maxCharLevel: 80, targetDpsLevel: 80, targetSupportLevel: 70, talentDps: 7, talentSupport: 7, focus: 'Empezar artefactos 5★' },
-  { minAr: 50, maxAr: 57, worldLevel: 7, maxCharLevel: 90, targetDpsLevel: 85, targetSupportLevel: 75, talentDps: 8, talentSupport: 8, focus: 'Artefactos del equipo principal' },
-  { minAr: 58, maxAr: 60, worldLevel: 9, maxCharLevel: 90, targetDpsLevel: 90, targetSupportLevel: 80, talentDps: 9, talentSupport: 9, focus: 'Optimizar y segundo equipo' },
+  {
+    minAr: 1,
+    maxAr: 24,
+    worldLevel: 0,
+    maxCharLevel: 20,
+    targetDpsLevel: 40,
+    targetSupportLevel: 20,
+    talentDps: 1,
+    talentSupport: 2,
+    focus: 'Historia y un DPS',
+  },
+  {
+    minAr: 25,
+    maxAr: 29,
+    worldLevel: 2,
+    maxCharLevel: 50,
+    targetDpsLevel: 50,
+    targetSupportLevel: 40,
+    talentDps: 2,
+    talentSupport: 2,
+    focus: 'Personaje y arma',
+  },
+  {
+    minAr: 30,
+    maxAr: 34,
+    worldLevel: 3,
+    maxCharLevel: 60,
+    targetDpsLevel: 60,
+    targetSupportLevel: 50,
+    talentDps: 4,
+    talentSupport: 4,
+    focus: 'Primer equipo',
+  },
+  {
+    minAr: 35,
+    maxAr: 39,
+    worldLevel: 4,
+    maxCharLevel: 70,
+    targetDpsLevel: 70,
+    targetSupportLevel: 60,
+    talentDps: 5,
+    talentSupport: 5,
+    focus: 'Armas',
+  },
+  {
+    minAr: 40,
+    maxAr: 44,
+    worldLevel: 5,
+    maxCharLevel: 80,
+    targetDpsLevel: 80,
+    targetSupportLevel: 65,
+    talentDps: 6,
+    talentSupport: 6,
+    focus: 'Talentos',
+  },
+  {
+    minAr: 45,
+    maxAr: 49,
+    worldLevel: 6,
+    maxCharLevel: 80,
+    targetDpsLevel: 80,
+    targetSupportLevel: 70,
+    talentDps: 7,
+    talentSupport: 7,
+    focus: 'Empezar artefactos 5★',
+  },
+  {
+    minAr: 50,
+    maxAr: 57,
+    worldLevel: 7,
+    maxCharLevel: 90,
+    targetDpsLevel: 85,
+    targetSupportLevel: 75,
+    talentDps: 8,
+    talentSupport: 8,
+    focus: 'Artefactos del equipo principal',
+  },
+  {
+    minAr: 58,
+    maxAr: 60,
+    worldLevel: 9,
+    maxCharLevel: 90,
+    targetDpsLevel: 90,
+    targetSupportLevel: 80,
+    talentDps: 9,
+    talentSupport: 9,
+    focus: 'Optimizar y segundo equipo',
+  },
 ];
 
 export function getArThreshold(ar: number): ArThreshold {
-  return AR_THRESHOLDS.find(t => ar >= t.minAr && ar <= t.maxAr) ?? AR_THRESHOLDS[AR_THRESHOLDS.length - 1];
+  const found = AR_THRESHOLDS.find((t) => ar >= t.minAr && ar <= t.maxAr);
+  if (found) return found;
+  return AR_THRESHOLDS.at(-1)!;
 }
 
 export function getSuggestedWorldLevel(ar: number): number {
@@ -95,7 +177,7 @@ export const PRIORITY_RULES: PriorityRule[] = [
   // Personajes
   {
     id: 'char-below',
-    condition: ctx =>
+    condition: (ctx) =>
       ctx.entityKind === 'character' &&
       ctx.charLevel !== undefined &&
       ctx.targetDpsLevel !== undefined &&
@@ -109,13 +191,17 @@ export const PRIORITY_RULES: PriorityRule[] = [
   },
   {
     id: 'char-near',
-    condition: ctx =>
+    condition: (ctx) =>
       ctx.entityKind === 'character' &&
       ctx.charLevel !== undefined &&
       ctx.targetDpsLevel !== undefined &&
       ctx.targetSupportLevel !== undefined &&
-      ((ctx.isMainDps && ctx.charLevel >= ctx.targetDpsLevel - 9 && ctx.charLevel <= ctx.targetDpsLevel) ||
-        (!ctx.isMainDps && ctx.charLevel >= ctx.targetSupportLevel - 9 && ctx.charLevel <= ctx.targetSupportLevel)),
+      ((ctx.isMainDps &&
+        ctx.charLevel >= ctx.targetDpsLevel - 9 &&
+        ctx.charLevel <= ctx.targetDpsLevel) ||
+        (!ctx.isMainDps &&
+          ctx.charLevel >= ctx.targetSupportLevel - 9 &&
+          ctx.charLevel <= ctx.targetSupportLevel)),
     verdict: 'enough',
     title: 'Cerca del objetivo',
     reason: 'El personaje cumple el objetivo o le faltan menos de 10 niveles',
@@ -125,10 +211,10 @@ export const PRIORITY_RULES: PriorityRule[] = [
   // Armas
   {
     id: 'weapon-dps',
-    condition: ctx =>
+    condition: (ctx) =>
       ctx.entityKind === 'weapon' &&
       ctx.weaponLevel !== undefined &&
-      ctx.isMainDps &&
+      ctx.isMainDps === true &&
       ctx.targetDpsLevel !== undefined &&
       ctx.weaponLevel < ctx.targetDpsLevel,
     verdict: 'now',
@@ -138,7 +224,7 @@ export const PRIORITY_RULES: PriorityRule[] = [
   },
   {
     id: 'weapon-temp',
-    condition: ctx =>
+    condition: (ctx) =>
       ctx.entityKind === 'weapon' &&
       ctx.weaponRarity !== undefined &&
       ctx.weaponRarity === 3 &&
@@ -152,7 +238,7 @@ export const PRIORITY_RULES: PriorityRule[] = [
   // Artefactos
   {
     id: 'art-early',
-    condition: ctx =>
+    condition: (ctx) =>
       ctx.entityKind === 'artifact' &&
       ctx.ar < 45 &&
       ctx.artifactRarity !== undefined &&
@@ -166,7 +252,7 @@ export const PRIORITY_RULES: PriorityRule[] = [
   },
   {
     id: 'art-4star',
-    condition: ctx =>
+    condition: (ctx) =>
       ctx.entityKind === 'artifact' &&
       ctx.ar >= 45 &&
       ctx.artifactRarity !== undefined &&
@@ -199,7 +285,7 @@ export const SUBSTAT_AVERAGES: SubstatAverage[] = [
 ];
 
 export function getSubstatAverage(key: SubstatKey): number {
-  return SUBSTAT_AVERAGES.find(s => s.key === key)?.average ?? 0;
+  return SUBSTAT_AVERAGES.find((s) => s.key === key)?.average ?? 0;
 }
 
 export function calculateEquivalentUpgrades(
@@ -233,7 +319,13 @@ export interface ArtifactVerdictThreshold {
 export const ARTIFACT_VERDICT_THRESHOLDS: ArtifactVerdictThreshold[] = [
   { minLevel: 0, maxLevel: 3, continueIf: 2, verdictIfContinue: 'now', verdictIfNot: 'wait' },
   { minLevel: 4, maxLevel: 11, continueIf: 2.5, verdictIfContinue: 'now', verdictIfNot: 'wait' },
-  { minLevel: 12, maxLevel: 19, continueIf: 3.5, verdictIfContinue: 'enough', verdictIfNot: 'wait' },
+  {
+    minLevel: 12,
+    maxLevel: 19,
+    continueIf: 3.5,
+    verdictIfContinue: 'enough',
+    verdictIfNot: 'wait',
+  },
   { minLevel: 20, maxLevel: 20, continueIf: 5, verdictIfContinue: 'enough', verdictIfNot: 'wait' },
 ];
 
@@ -242,7 +334,7 @@ export function evaluateArtifact(
   usefulUpgrades: number
 ): { verdict: 'now' | 'enough' | 'wait'; reason: string } {
   const threshold = ARTIFACT_VERDICT_THRESHOLDS.find(
-    t => level >= t.minLevel && level <= t.maxLevel
+    (t) => level >= t.minLevel && level <= t.maxLevel
   );
 
   if (!threshold) {
