@@ -8,6 +8,7 @@
 - Fuera del MVP (v2+): backend, login, varios usuarios, resina y materiales, generación automática de equipos, cálculo de daño, APIs externas, gachapón o historia[cite: 1].
 
 ## Stack y arquitectura
+- Usar únicamente pnpm como gestor de paquetes (pnpm install, pnpm run ...). Nunca usar npm ni generar package-lock.json.
 - Stack: React, TypeScript (estricto), Vite, Tailwind CSS, React Router, Zustand, Vitest[cite: 1].
 - Documentación de referencia: `docs/PLAN_MVP.md` y `docs/FIGMA_SPEC.md`[cite: 2, 3, 4].
 - Estructura en `src/`: `app/`, `domain/`, `engine/` (`rules/`, `thresholds.ts`), `data/catalog/`, `repositories/` (`Repository.ts`, `localStorage/`), `services/`, `stores/`, `features/`, `components/ui/`, `seed/`[cite: 1].
