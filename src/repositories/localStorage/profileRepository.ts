@@ -107,4 +107,7 @@ export const profileRepository = {
       await deleteProfile();
     }
   },
+  clear: async (): Promise<void> => {
+    await deleteProfile();
+  },
 };
