@@ -28,8 +28,8 @@ export const teams: TeamTemplate[] = [
       },
       {
         role: 'healer',
-        primaryId: 'barbara',
-        substituteIds: ['noelle'],
+        primaryId: 'noelle',
+        substituteIds: [],
       },
     ],
   },
@@ -59,7 +59,7 @@ export const teams: TeamTemplate[] = [
       {
         role: 'healer',
         primaryId: 'sucrose',
-        substituteIds: ['barbara'],
+        substituteIds: [],
       },
     ],
   },
@@ -119,7 +119,7 @@ export const teams: TeamTemplate[] = [
       {
         role: 'healer',
         primaryId: 'sucrose',
-        substituteIds: ['barbara'],
+        substituteIds: [],
       },
     ],
   },

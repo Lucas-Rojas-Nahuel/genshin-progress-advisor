@@ -110,6 +110,13 @@ export const weapons: CatalogWeapon[] = [
     rarity: 4,
     region: 'fontaine',
   },
+  {
+    id: 'fish-claw',
+    name: 'Garra de Pez',
+    type: 'polearm',
+    rarity: 4,
+    region: 'fontaine',
+  },
 
   // Arco 4★
   {
