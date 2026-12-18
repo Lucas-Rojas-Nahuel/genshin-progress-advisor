@@ -37,7 +37,6 @@ describe('Catálogo - Validación de referencias', () => {
     const missing: string[] = [];
     for (const team of teams) {
       for (const slot of team.slots) {
-        const primaryId = slot.primaryId;
         for (const subId of slot.substituteIds) {
           if (!characterIds.has(subId)) {
             missing.push(`Equipo ${team.id} -> suplente ${subId}`);
