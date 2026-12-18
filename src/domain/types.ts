@@ -122,8 +122,7 @@ export interface TeamSlot {
   substituteIds: ID[];
 }
 
-export interface TeamTemplate {
-  id: ID;
+export interface TeamTemplate extends BaseEntity {
   name: string;
   minAr: number;
   summary: string; // por qué funciona

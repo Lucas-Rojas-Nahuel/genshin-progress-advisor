@@ -5,6 +5,8 @@ import type { TeamTemplate } from '@/domain/types';
 export const teams: TeamTemplate[] = [
   {
     id: 'initial-team',
+    createdAt: '2026-12-18T00:00:00.000Z',
+    updatedAt: '2026-12-18T00:00:00.000Z',
     name: 'Equipo Inicial',
     minAr: 1,
     summary: 'Personajes accesibles para principiantes con roles variados.',
@@ -33,6 +35,8 @@ export const teams: TeamTemplate[] = [
   },
   {
     id: 'vaporize-team',
+    createdAt: '2026-12-18T00:00:00.000Z',
+    updatedAt: '2026-12-18T00:00:00.000Z',
     name: 'Vaporizado',
     minAr: 30,
     summary: 'Equipo de daño con aplicación constante de Estado Vaporize.',
@@ -61,6 +65,8 @@ export const teams: TeamTemplate[] = [
   },
   {
     id: 'electro-team',
+    createdAt: '2026-12-18T00:00:00.000Z',
+    updatedAt: '2026-12-18T00:00:00.000Z',
     name: 'Electrocargado',
     minAr: 30,
     summary: 'Equipo de daño con carga eléctrica y reacción.',
@@ -89,6 +95,8 @@ export const teams: TeamTemplate[] = [
   },
   {
     id: 'diluc-team',
+    createdAt: '2026-12-18T00:00:00.000Z',
+    updatedAt: '2026-12-18T00:00:00.000Z',
     name: 'Diluc',
     minAr: 35,
     summary: 'Equipo de daño Pyro con amplio espectro de contenido.',
