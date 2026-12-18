@@ -1,10 +1,15 @@
 /**
  * Datos de ejemplo para el MVP
- * Planeado: 12 personajes, 15 armas, 5 sets, 4 equipas
+ * 12 personajes, 15 armas, 5 sets, 4 equipos
  */
 
 import type { Catalog, Profile } from '@/domain/types';
 import { generateId, nowISO } from '@/engine/idGenerators';
+import { characters } from '@/data/catalog/characters';
+import { weapons } from '@/data/catalog/weapons';
+import { artifactSets } from '@/data/catalog/sets';
+import { teams } from '@/data/catalog/teams';
+import { tips } from '@/data/catalog/tips';
 
 export const exampleProfile: Profile = {
   id: 'profile-default',
@@ -18,11 +23,11 @@ export const exampleProfile: Profile = {
 
 export const exampleCatalog: Catalog = {
   gameVersion: '7.3',
-  characters: [], // Se cargará desde data/catalog/characters.ts
-  weapons: [], // Se cargará desde data/catalog/weapons.ts
-  artifactSets: [], // Se cargará desde data/catalog/sets.ts
-  teams: [], // Se cargará desde data/catalog/teams.ts
-  tips: [], // Se cargará desde data/catalog/tips.ts
+  characters,
+  weapons,
+  artifactSets,
+  teams,
+  tips,
 };
 
 export function createEmptyProfile(): Profile {
@@ -36,3 +41,6 @@ export function createEmptyProfile(): Profile {
     hideSpoilers: false,
   };
 }
+
+// Exportar el catálogo completo para uso en demoService
+export { catalog as fullCatalog, CATALOG_VERSION } from '@/data/catalog';
